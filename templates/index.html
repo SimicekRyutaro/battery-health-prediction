@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', path='style.css') }}">
+    <link rel="icon" href="{{ url_for('static', path='favicon.ico') }}" type="image/x-icon">
+    <title>Battery Health Prediction</title>
+</head>
+<body>
+    <h1>Smartphone Battery Health Prediction</h1>
+    <form id="predict-form">
+        <label for="device_age_months">Age of the smartphone [months]:</label>
+        <input type="number" id="device_age_months" step="1" required><br><br>
+        
+        <label for="battery_capacity_mah">Battery capacity [mAh]:</label>
+        <input type="number" id="battery_capacity_mah" step="1" required><br><br>
+        
+        <label for="avg_screen_on_hours_per_day">Average daily screentime [hours]:</label>
+        <input type="number" id="avg_screen_on_hours_per_day" step="0.01" required><br><br>
+        
+        <label for="avg_charging_cycles_per_week">Number of charging cycles per week:</label>
+        <input type="number" id="avg_charging_cycles_per_week" step="0.01" required><br><br>
+        
+        <label for="fast_charging_usage_percent">Percentage of charges using fast charging [%]:</label>
+        <input type="number" id="fast_charging_usage_percent" step="0.01" required><br><br>
+        
+        <label for="overnight_charging_freq_per_week">Number of times the phone is left charging overnight per week:</label>
+        <input type="number" id="overnight_charging_freq_per_week" step="0.01" required><br><br>
+        
+        <label for="gaming_hours_per_week">Weekly gaming usage [hours]:</label>
+        <input type="number" id="gaming_hours_per_week" step="0.01" required><br><br>
+        
+        <label for="video_streaming_hours_per_week">Weekly video streaming usage [hours]:</label>
+        <input type="number" id="video_streaming_hours_per_week" step="0.01" required><br><br>
+
+        <label for="signal_strength_avg">Average signal strength</label>
+        <select name="signal_strength_avg" id="signal_strength_avg">
+            <option value="Poor">Poor</option>
+            <option value="Moderate">Moderate</option>
+            <option value="Good">Good</option>
+        </select><br><br>
+        
+        <button type="submit">Predict</button>
+    </form>
+
+    <h2 id="recommended-action">Recommended action:</h2>
+    <h2 id="battery-percentage">Battery percentage:</h2>
+
+    <script src="{{ url_for('static', path='script.js') }}"></script>
+</body>
+</html>
